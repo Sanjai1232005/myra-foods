@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { ShoppingCart, Menu, X, Phone } from 'lucide-react';
 import { useCart } from './CartProvider';
@@ -11,6 +12,7 @@ const Header = () => {
     { name: 'Festive & other events', href: '#event-boxes' },
     { name: 'Birthday', href: '#catering' },
     { name: 'Catering', href: '#other-products' },
+    { name: 'Own Box', href: '#own-box' },
   ];
 
   const navigateToCart = (e: React.MouseEvent) => {
@@ -46,12 +48,16 @@ const Header = () => {
                 key={item.name}
                 href={item.href}
                 onClick={(e) => {
-                  // If we're on cart page, go to home first
-                  if (window.location.pathname === '/cart') {
-                    navigateToHome(e);
-                    setTimeout(() => {
+                  if (item.href.startsWith('#')) {
+                    e.preventDefault();
+                    if (window.location.pathname === '/cart') {
+                      navigateToHome(e);
+                      setTimeout(() => {
+                        document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
+                      }, 100);
+                    } else {
                       document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
+                    }
                   }
                 }}
                 className="text-gray-700 hover:text-green-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
@@ -123,12 +129,17 @@ const Header = () => {
                   href={item.href}
                   className="text-gray-700 hover:text-green-700 px-3 py-2 rounded-md text-base font-medium"
                   onClick={(e) => {
+                    e.preventDefault();
                     setIsMenuOpen(false);
-                    if (window.location.pathname === '/cart') {
-                      navigateToHome(e);
-                      setTimeout(() => {
+                    if (item.href.startsWith('#')) {
+                        if (window.location.pathname === '/cart') {
+                        navigateToHome(e);
+                        setTimeout(() => {
+                            document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
+                        }, 100);
+                        } else {
                         document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
-                      }, 100);
+                        }
                     }
                   }}
                 >

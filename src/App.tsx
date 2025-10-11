@@ -8,6 +8,8 @@ import Footer from './components/Footer';
 import SearchBar from './components/SearchBar';
 import ProductModal from './components/ProductModal';
 import Cart from './components/Cart';
+import OwnBox from './components/OwnBox';
+import Checkout from './components/Checkout';
 
 interface Product {
   id: number;
@@ -50,6 +52,8 @@ const AppContent = () => {
       const path = window.location.pathname;
       if (path === '/cart') {
         setCurrentPage('cart');
+      } else if (path === '/checkout') {
+        setCurrentPage('checkout');
       } else {
         setCurrentPage('home');
       }
@@ -251,47 +255,57 @@ const AppContent = () => {
     });
   };
 
-  // Render current page
-  if (currentPage === 'cart') {
-    return <Cart />;
-  }
+  const navigateTo = (path: string) => {
+    window.history.pushState({}, '', path);
+    window.dispatchEvent(new CustomEvent('navigate'));
+  };
 
   return (
     <>
       <Header />
-      <Hero />
-      <SearchBar onSearch={handleSearch} products={allProducts} />
-      
-      <ProductSection
-        id="snack-boxes"
-        title="Corporate"
-        subtitle="Curated snack collections specially designed for businesses, meetings, and corporate events."
-        products={filterProducts(snackBoxes)}
-        onProductClick={handleProductClick}
-      />
-      <ProductSection
-        id="event-boxes"
-        title="Festive & Other Events"
-        subtitle="Thoughtfully crafted snack boxes perfect for celebrations, festivals, corporate meetings, and special occasions."
-        products={filterProducts(eventBoxes)}
-        onProductClick={handleProductClick}
-      />
-      <ProductSection
-        id="catering"
-        title="Birthday"
-        subtitle="Professional catering for birthdays of all sizes, offering curated snack boxes and exceptional service."
-        products={filterProducts(otherProducts)}
-        onProductClick={handleProductClick}
-      />
-      <ProductSection
-        id="other-products"
-        title="Catering"
-        subtitle="Delicious dishes and special foods for every occasion, from small gatherings to big celebrations."
-        products={filterProducts(catering)}
-        onProductClick={handleProductClick}
-      />
-      
-      <Testimonials />
+      {currentPage === 'home' ? (
+        <>
+          <Hero />
+          <SearchBar onSearch={handleSearch} products={allProducts} />
+          
+          <ProductSection
+            id="snack-boxes"
+            title="Corporate"
+            subtitle="Curated snack collections specially designed for businesses, meetings, and corporate events."
+            products={filterProducts(snackBoxes)}
+            onProductClick={handleProductClick}
+          />
+          <ProductSection
+            id="event-boxes"
+            title="Festive & Other Events"
+            subtitle="Thoughtfully crafted snack boxes perfect for celebrations, festivals, corporate meetings, and special occasions."
+            products={filterProducts(eventBoxes)}
+            onProductClick={handleProductClick}
+          />
+          <ProductSection
+            id="catering"
+            title="Birthday"
+            subtitle="Professional catering for birthdays of all sizes, offering curated snack boxes and exceptional service."
+            products={filterProducts(otherProducts)}
+            onProductClick={handleProductClick}
+          />
+          <ProductSection
+            id="other-products"
+            title="Catering"
+            subtitle="Delicious dishes and special foods for every occasion, from small gatherings to big celebrations."
+            products={filterProducts(catering)}
+            onProductClick={handleProductClick}
+          />
+
+          <OwnBox />
+          
+          <Testimonials />
+        </>
+      ) : currentPage === 'cart' ? (
+        <Cart />
+      ) : (
+        <Checkout />
+      )}
       <Footer />
 
       <ProductModal

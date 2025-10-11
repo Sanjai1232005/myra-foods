@@ -1,15 +1,18 @@
 import React from 'react';
 import { useCart } from './CartProvider';
 import { Plus, Minus, Trash2, ShoppingBag, ArrowRight, Tag, Clock } from 'lucide-react';
-import Header from './Header';
 
 const Cart: React.FC = () => {
   const { cartItems, updateQuantity, removeFromCart, getTotalItems, getTotalPrice, clearCart } = useCart();
 
+  const navigateTo = (path: string) => {
+    window.history.pushState({}, '', path);
+    window.dispatchEvent(new CustomEvent('navigate'));
+  };
+
   if (cartItems.length === 0) {
     return (
       <div className="min-h-screen bg-gray-50">
-        <Header />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
             <div className="mb-8">
@@ -52,7 +55,6 @@ const Cart: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid lg:grid-cols-3 gap-8">
@@ -232,8 +234,11 @@ const Cart: React.FC = () => {
                 </div>
 
                 {/* Checkout Button */}
-                <button className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
-                  Proceed to Checkout
+                <button
+                  onClick={() => navigateTo('/checkout')}
+                  className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg"
+                >
+                  Order Now
                 </button>
 
                 {/* Payment Methods */}
